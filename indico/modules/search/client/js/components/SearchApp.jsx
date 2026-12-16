@@ -119,6 +119,7 @@ SearchTypeMenuItem.defaultProps = {
 
 function ResultHeader({query, hasResults, categoryTitle}) {
   const isGlobal = !categoryTitle;
+  const [text] = getPluginObjects('search-field-text');
 
   // initial message when no search has been performed
   if (!query && !hasResults) {
@@ -126,6 +127,8 @@ function ResultHeader({query, hasResults, categoryTitle}) {
       <Message>
         {isGlobal ? (
           <Translate>Enter a term above to begin searching.</Translate>
+        ) : text?.categoryPrompt ? (
+          text.categoryPrompt({categoryTitle, query, url: searchPageURL()})
         ) : (
           <Translate>
             Enter a term above to begin searching inside the{' '}
@@ -152,6 +155,8 @@ function ResultHeader({query, hasResults, categoryTitle}) {
           <Translate>
             Your search - <Param name="query" value={query} /> - did not match any results.
           </Translate>
+        ) : text?.categoryNoResults ? (
+          text.categoryNoResults({categoryTitle, query, url: searchPageURL({q: query})})
         ) : (
           <Translate>
             Your search - <Param name="query" value={query} /> - did not match any results. You
@@ -168,6 +173,13 @@ function ResultHeader({query, hasResults, categoryTitle}) {
 
   // after search in a category, offer global search
   if (hasResults && !isGlobal) {
+    if (text?.categoryResults) {
+      return (
+        <Message>
+          {text.categoryResults({categoryTitle, query, url: searchPageURL({q: query})})}
+        </Message>
+      );
+    }
     return (
       <Message>
         Showing results inside{' '}

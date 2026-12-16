@@ -10,6 +10,7 @@ import React, {useState} from 'react';
 import {Checkbox, Form, Icon, Label, Search} from 'semantic-ui-react';
 
 import {Translate} from 'indico/react/i18n';
+import {getPluginObjects} from 'indico/utils/plugins';
 
 import './SearchBox.module.scss';
 
@@ -26,6 +27,7 @@ const renderResult = ({label}, keyword) => (
 export default function SearchBox({onSearch, category, isAdmin}) {
   const [keyword, setKeyword] = useState('');
   const [adminOverrideEnabled, setAdminOverrideEnabled] = useState(false);
+  const [text] = getPluginObjects('search-field-text');
   const options =
     category && !category.isRoot
       ? [
@@ -37,7 +39,7 @@ export default function SearchBox({onSearch, category, isAdmin}) {
           },
           {
             value: 'global',
-            label: Translate.string('All Indico ↵'),
+            label: text?.globalOption || Translate.string('All Indico ↵'),
             title: 'Global',
             renderer: props => renderResult(props, keyword),
           },
@@ -89,10 +91,10 @@ export default function SearchBox({onSearch, category, isAdmin}) {
   return (
     <Form onSubmit={handleSubmit}>
       <label styleName="search-field">
-        <Translate as="span">Search Indico</Translate>
+        <span>{text?.label || <Translate>Search Indico</Translate>}</span>
         <Search
           input={{fluid: true}}
-          placeholder={Translate.string('Enter your search term')}
+          placeholder={text?.placeholder || Translate.string('Enter your search term')}
           results={options}
           value={keyword}
           showNoResults={false}
