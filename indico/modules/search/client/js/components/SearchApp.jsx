@@ -128,7 +128,7 @@ function ResultHeader({query, hasResults, categoryTitle}) {
         {isGlobal ? (
           <Translate>Enter a term above to begin searching.</Translate>
         ) : text?.categoryPrompt ? (
-          text.categoryPrompt({categoryTitle, query, url: searchPageURL()})
+          text.categoryPrompt({categoryTitle, url: searchPageURL()})
         ) : (
           <Translate>
             Enter a term above to begin searching inside the{' '}
