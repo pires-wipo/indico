@@ -72,6 +72,9 @@ Internal Changes
   checks between conditional fields by setting ``has_retention_period = False`` (:pr:`7945`,
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
+- Allow plugins to override the texts of the search field and the category search messages
+  using the ``search-field-text`` plugin object (:pr:`7984`, thanks
+  :user:`mindouro, unconventionaldotdev`)
 
 
 Version 3.3.14
