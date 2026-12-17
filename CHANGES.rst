@@ -25,6 +25,8 @@ Improvements
   :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
 - Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
+- Mention the site title in the search box and the category search messages (:pr:`7984`,
+  thanks :user:`mindouro, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
@@ -72,9 +74,8 @@ Internal Changes
   checks between conditional fields by setting ``has_retention_period = False`` (:pr:`7945`,
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
-- Allow plugins to override the texts of the search field and the category search messages
-  using the ``search-field-text`` plugin object (:pr:`7984`, thanks
-  :user:`mindouro, unconventionaldotdev`)
+- Allow plugins to replace the search field placeholder using the ``search-placeholder`` plugin
+  object (:pr:`7984`, thanks :user:`mindouro, unconventionaldotdev`)
 
 
 Version 3.3.14
